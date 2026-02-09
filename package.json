@@ -1,0 +1,25 @@
+{
+  "name": "pm-toolkit",
+  "version": "1.0.0",
+  "description": "A collection of frameworks, templates, prompt libraries, Cursor rules, and best practices for product management work — designed to be used with [Cursor](https://cursor.com).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shameekc/pm-toolkit.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/shameekc/pm-toolkit/issues"
+  },
+  "homepage": "https://github.com/shameekc/pm-toolkit#readme",
+  "dependencies": {
+    "googleapis": "^171.4.0",
+    "open": "^11.0.0"
+  }
+}

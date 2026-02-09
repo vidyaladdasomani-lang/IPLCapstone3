@@ -1,0 +1,28 @@
+{
+  "participants": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "event": {
+    "date": "Session Date",
+    "link": "Session Link"
+  },
+  "lifecycle_signals": {
+    "registration_status": "Registration Status",
+    "attendance_flag": "Attended"
+  },
+  "communication_ready_fields": [
+    "Name",
+    "Email",
+    "Phone",
+    "Session Date",
+    "Session Link"
+  ],
+  "ignored_fields": [
+    "Feedback"
+  ],
+  "warnings": [
+    "Feedback could not be confidently interpreted"
+  ]
+}

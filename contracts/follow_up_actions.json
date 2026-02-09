@@ -1,0 +1,8 @@
+{
+  "actions": {
+    "send_thank_you": true,
+    "request_feedback": false,
+    "promote_paid_event": true
+  },
+  "message_tone": "friendly"
+}

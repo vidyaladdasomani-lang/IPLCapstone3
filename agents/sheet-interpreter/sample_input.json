@@ -1,0 +1,26 @@
+{
+    "sheet_name": "Event Registrations",
+    "headers": [
+      "Name",
+      "Email",
+      "Phone",
+      "Session Date",
+      "Session Link",
+      "Registration Status",
+      "Attended",
+      "Feedback"
+    ],
+    "sample_rows": [
+      {
+        "Name": "Vidya",
+        "Email": "vidya@test.com",
+        "Phone": "+91XXXXXXXX",
+        "Session Date": "2026-02-20",
+        "Session Link": "https://zoom.us/abc",
+        "Registration Status": "Registered",
+        "Attended": "Yes",
+        "Feedback": "Great session"
+      }
+    ]
+  }
+  

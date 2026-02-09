@@ -1,0 +1,15 @@
+{
+    "participant": {
+      "name": "Vidya",
+      "email": "vidya@test.com",
+      "phone": "+91XXXXXXXX"
+    },
+    "event": {
+      "date": "2026-02-20",
+      "link": "https://zoom.us/abc",
+      "days_to_event": 3
+    },
+    "lifecycle_state": "Registered",
+    "interaction_history": []
+  }
+  

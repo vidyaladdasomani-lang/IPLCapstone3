@@ -1,0 +1,19 @@
+{
+    "participants": {
+      "name": "",
+      "email": "",
+      "phone": ""
+    },
+    "event": {
+      "date": "",
+      "link": ""
+    },
+    "lifecycle_signals": {
+      "registration_status": "",
+      "attendance_flag": ""
+    },
+    "communication_ready_fields": [],
+    "ignored_fields": [],
+    "warnings": []
+  }
+  

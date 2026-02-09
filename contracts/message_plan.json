@@ -1,0 +1,6 @@
+{
+  "message_type": "confirmation",
+  "channel": "email",
+  "tone": "friendly",
+  "send_timing": "immediate"
+}

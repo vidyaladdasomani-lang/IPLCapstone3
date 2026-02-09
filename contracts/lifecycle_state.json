@@ -1,0 +1,7 @@
+{
+  "lifecycle_state": "Attended",
+  "eligibility_flags": {
+    "send_feedback": true,
+    "eligible_for_paid_event": true
+  }
+}

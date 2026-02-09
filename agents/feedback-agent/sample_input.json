@@ -1,0 +1,9 @@
+{
+    "participant": {
+      "name": "Vidya",
+      "email": "vidya@test.com"
+    },
+    "lifecycle_state": "Attended",
+    "feedback_text": "Very useful and practical session"
+  }
+  
