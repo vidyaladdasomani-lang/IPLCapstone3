@@ -42,8 +42,8 @@ async function readGoogleSheet(spreadsheetId, range) {
 
 // ---- Run when executed directly ----
 if (process.argv[1].includes("sheet_reader.js")) {
-  const SPREADSHEET_ID = "1GJtlOihNED1UmExwM4U3jKoHK9PqvetBuLpR03e3pjg";
-  const RANGE = "Sheet1!A1:Z100";
+  const SPREADSHEET_ID = "1Mb8JIh48wsXJ-H6ZVQ_ZFD19tDXTCG6upJEMjdHl268";
+  const RANGE = "Participants!A1:U100";
 
   readGoogleSheet(SPREADSHEET_ID, RANGE)
     .then((data) => {

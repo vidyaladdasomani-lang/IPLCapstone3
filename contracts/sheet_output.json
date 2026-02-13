@@ -20,9 +20,35 @@
     "Session Link"
   ],
   "ignored_fields": [
-    "Feedback"
+    "Feedback",
+    "Lifecycle State",
+    "Send Feedback?",
+    "Eligible For Paid Event?",
+    "Message Type",
+    "Channel",
+    "Message Tone (Plan)",
+    "Send Timing",
+    "Send Thank You?",
+    "Request Feedback?",
+    "Promote Paid Event?",
+    "Message Tone (Follow-up)",
+    "Warnings",
+    "Ignored Fields"
   ],
   "warnings": [
-    "Feedback could not be confidently interpreted"
+    "Feedback could not be confidently interpreted",
+    "Lifecycle State could not be confidently interpreted",
+    "Send Feedback? could not be confidently interpreted",
+    "Eligible For Paid Event? could not be confidently interpreted",
+    "Message Type could not be confidently interpreted",
+    "Channel could not be confidently interpreted",
+    "Message Tone (Plan) could not be confidently interpreted",
+    "Send Timing could not be confidently interpreted",
+    "Send Thank You? could not be confidently interpreted",
+    "Request Feedback? could not be confidently interpreted",
+    "Promote Paid Event? could not be confidently interpreted",
+    "Message Tone (Follow-up) could not be confidently interpreted",
+    "Warnings could not be confidently interpreted",
+    "Ignored Fields could not be confidently interpreted"
   ]
 }

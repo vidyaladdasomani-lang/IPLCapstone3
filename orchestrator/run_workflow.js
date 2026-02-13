@@ -8,7 +8,7 @@ import { runFeedbackAgent } from "../agents/feedback-agent/local_runner.js";
 // STEP 1: Agent 1
 // --------------------
 const rawSheetInput = JSON.parse(
-  fs.readFileSync("../agents/sheet-interpreter/sample_input.json", "utf-8")
+  fs.readFileSync("../agents/sheet-interpreter/sheet_data.json", "utf-8")
 );
 
 const sheetOutput = runSheetInterpreter(rawSheetInput);

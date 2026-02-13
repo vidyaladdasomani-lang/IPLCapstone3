@@ -58,5 +58,10 @@ if (isRunDirectly) {
   const inputPath = path.join(__dirname, "sample_input.json");
   const input = JSON.parse(fs.readFileSync(inputPath, "utf-8"));
   const output = interpretSheet(input);
-  console.log(JSON.stringify(output, null, 2));
+  fs.writeFileSync(
+    path.join(__dirname, "contract_output.json"),
+    JSON.stringify(output, null, 2)
+  );
+  
+  console.log("Output written to contract_output.json");
 }
