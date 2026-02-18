@@ -1,7 +1,160 @@
-{
-  "lifecycle_state": "Attended",
-  "eligibility_flags": {
-    "send_feedback": true,
-    "eligible_for_paid_event": true
+[
+  {
+    "participant": {
+      "name": "Ananya Sharma",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876543210",
+      "session_date": "2026-02-23",
+      "session_link": "https://meet.example.com/session101",
+      "registration_status": "Confirmed",
+      "attendance": "",
+      "feedback": ""
+    },
+    "lifecycle_state": "Registered",
+    "days_to_event": 5,
+    "message_decision": {
+      "should_send": true,
+      "stage": "Registered",
+      "message_type": "Reminder",
+      "channel": "Email",
+      "tone": "Friendly",
+      "priority": "Normal",
+      "actions": [
+        "Send reminder email"
+      ]
+    },
+    "subject": "Reminder: Upcoming session on 2026-02-23",
+    "body": "\nHi Ananya Sharma,\n\nJust a quick reminder about your upcoming session scheduled on 2026-02-23.\n\nSession Link:\nhttps://meet.example.com/session101\n\nWe’re excited to see you there!\n\nBest regards,\nTeam\n"
+  },
+  {
+    "participant": {
+      "name": "Rahul Mehta",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9123456789",
+      "session_date": "2026-02-25",
+      "session_link": "https://meet.example.com/session102",
+      "registration_status": "Confirmed",
+      "attendance": "Yes",
+      "feedback": ""
+    },
+    "lifecycle_state": "Registered",
+    "days_to_event": 7,
+    "message_decision": {
+      "should_send": true,
+      "stage": "Registered",
+      "message_type": "Reminder",
+      "channel": "Email",
+      "tone": "Friendly",
+      "priority": "Normal",
+      "actions": [
+        "Send reminder email"
+      ]
+    },
+    "subject": "Reminder: Upcoming session on 2026-02-25",
+    "body": "\nHi Rahul Mehta,\n\nJust a quick reminder about your upcoming session scheduled on 2026-02-25.\n\nSession Link:\nhttps://meet.example.com/session102\n\nWe’re excited to see you there!\n\nBest regards,\nTeam\n"
+  },
+  {
+    "participant": {
+      "name": "Sneha Kulkarni",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9988776655",
+      "session_date": "2026-02-28",
+      "session_link": "https://meet.example.com/session103",
+      "registration_status": "Waitlisted",
+      "attendance": "",
+      "feedback": ""
+    },
+    "lifecycle_state": "Waitlisted",
+    "days_to_event": 10,
+    "message_decision": {
+      "should_send": true,
+      "stage": "Waitlisted",
+      "message_type": "Waitlist Update",
+      "channel": "Email",
+      "tone": "Informative",
+      "priority": "Normal",
+      "actions": [
+        "Send waitlist update"
+      ]
+    },
+    "subject": "Update regarding your registration",
+    "body": "\nHi Sneha Kulkarni,\n\nYou are currently on the waitlist for the session on 2026-02-28.\n\nWe will notify you if a seat becomes available.\n\nThank you for your patience.\n\nBest regards,\nTeam\n"
+  },
+  {
+    "participant": {
+      "name": "Pooja Verma",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876500000",
+      "session_date": "2026-02-20",
+      "session_link": "https://meet.example.com/session104",
+      "registration_status": "Confirmed",
+      "attendance": "No",
+      "feedback": ""
+    },
+    "lifecycle_state": "Registered",
+    "days_to_event": 2,
+    "message_decision": {
+      "should_send": true,
+      "stage": "Registered",
+      "message_type": "Reminder",
+      "channel": "Email",
+      "tone": "Friendly",
+      "priority": "Normal",
+      "actions": [
+        "Send reminder email"
+      ]
+    },
+    "subject": "Reminder: Upcoming session on 2026-02-20",
+    "body": "\nHi Pooja Verma,\n\nJust a quick reminder about your upcoming session scheduled on 2026-02-20.\n\nSession Link:\nhttps://meet.example.com/session104\n\nWe’re excited to see you there!\n\nBest regards,\nTeam\n"
+  },
+  {
+    "participant": {
+      "name": "Arjun Rao",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876511111",
+      "session_date": "2026-02-18",
+      "session_link": "https://meet.example.com/session105",
+      "registration_status": "Confirmed",
+      "attendance": "Yes",
+      "feedback": "Very insightful session"
+    },
+    "lifecycle_state": "Event Day",
+    "days_to_event": 0,
+    "message_decision": {
+      "should_send": false,
+      "stage": "No Action",
+      "message_type": null,
+      "channel": "Email",
+      "tone": "Professional",
+      "priority": "Normal",
+      "actions": []
+    },
+    "subject": "",
+    "body": ""
+  },
+  {
+    "participant": {
+      "name": "Karan Singh",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876522222",
+      "session_date": "",
+      "session_link": "https://meet.example.com/session106",
+      "registration_status": "Confirmed",
+      "attendance": "",
+      "feedback": ""
+    },
+    "lifecycle_state": "Unknown",
+    "days_to_event": null,
+    "message_decision": {
+      "should_send": false,
+      "stage": "No Action",
+      "message_type": null,
+      "channel": "Email",
+      "tone": "Professional",
+      "priority": "Normal",
+      "actions": []
+    },
+    "subject": "",
+    "body": ""
   }
-}
+]

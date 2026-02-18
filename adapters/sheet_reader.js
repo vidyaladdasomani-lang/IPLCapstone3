@@ -1,56 +1,89 @@
-const fs = require("fs");
-const path = require("path");
-const { google } = require("googleapis");
+import fs from "fs";
+import path from "path";
+import { google } from "googleapis";
+import { fileURLToPath } from "url";
+import open from "open";
 
-/**
- * Load OAuth2 client from secrets/oauth_client.json.
- * Uses token from secrets/token.json if present; otherwise you must run the OAuth flow once.
- */
-function getAuthClient() {
-  const secretsDir = path.join(__dirname, "..", "secrets");
-  const credPath = path.join(secretsDir, "oauth_client.json");
-  const tokenPath = path.join(secretsDir, "token.json");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-  const credentials = JSON.parse(fs.readFileSync(credPath, "utf-8"));
-  const { client_id, client_secret, redirect_uris } = credentials.installed || credentials.web;
+const TOKEN_PATH = path.join(__dirname, "../secrets/oauth_token.json");
+const CREDENTIALS_PATH = path.join(__dirname, "../secrets/oauth_client.json");
 
-  const oauth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
+export async function getAuthClient() {
+  const credentials = JSON.parse(
+    fs.readFileSync(CREDENTIALS_PATH, "utf-8")
+  );
 
-  if (fs.existsSync(tokenPath)) {
-    const token = JSON.parse(fs.readFileSync(tokenPath, "utf-8"));
-    oauth2Client.setCredentials(token);
-    return oauth2Client;
+  const { client_id, client_secret, redirect_uris } =
+    credentials.installed;
+
+  const oAuth2Client = new google.auth.OAuth2(
+    client_id,
+    client_secret,
+    redirect_uris[0]
+  );
+
+  // If token exists, use it
+  if (fs.existsSync(TOKEN_PATH)) {
+    const token = JSON.parse(
+      fs.readFileSync(TOKEN_PATH, "utf-8")
+    );
+    oAuth2Client.setCredentials(token);
+    return oAuth2Client;
   }
 
-  throw new Error(
-    "No token.json found in secrets/. Run the OAuth flow first (e.g. with a small script that gets authUrl and saves the token after consent)."
-  );
+  // Otherwise trigger OAuth flow
+  const authUrl = oAuth2Client.generateAuthUrl({
+    access_type: "offline",
+    scope: [
+      "https://www.googleapis.com/auth/spreadsheets.readonly",
+      "https://www.googleapis.com/auth/gmail.send"
+    ]
+  });
+
+  console.log("\n🔐 Authorizing access to Google Sheets...");
+  console.log("Opening browser...");
+
+  await open(authUrl);
+
+  console.log("\nPaste the code from the browser here:");
+
+  const code = await new Promise((resolve) => {
+    process.stdin.once("data", (data) => {
+      resolve(data.toString().trim());
+    });
+  });
+
+  const { tokens } = await oAuth2Client.getToken(code);
+  oAuth2Client.setCredentials(tokens);
+
+  fs.writeFileSync(TOKEN_PATH, JSON.stringify(tokens));
+
+  console.log("✅ OAuth successful. Token saved.");
+
+  return oAuth2Client;
 }
 
-/**
- * Fetches data from a Google Sheet.
- * @param {string} spreadsheetId - The sheet ID from the URL
- * @param {string} range - A1 notation, e.g. "Sheet1!A1:Z100"
- * @returns {Promise<object>} - { range, values } or the raw response
- */
-async function readGoogleSheet(spreadsheetId, range) {
-  const auth = getAuthClient();
-  const sheets = google.sheets({ version: "v4", auth });
-  const res = await sheets.spreadsheets.values.get({ spreadsheetId, range });
-  return res.data;
+// -------------------------------------
+// PUBLIC FUNCTION (USED BY ORCHESTRATOR)
+// -------------------------------------
+
+export async function readGoogleSheet(spreadsheetId, range) {
+  if (!spreadsheetId || !range) {
+    throw new Error("Spreadsheet ID and range are required");
+  }
+
+  const auth = await getAuthClient();
+
+  const sheets = google.sheets({
+    version: "v4",
+    auth
+  });
+
+  const response = await sheets.spreadsheets.values.get({
+    spreadsheetId,
+    range
+  });
+
+  return response.data;
 }
-
-// ---- Run when executed directly ----
-if (process.argv[1].includes("sheet_reader.js")) {
-  const SPREADSHEET_ID = "1Mb8JIh48wsXJ-H6ZVQ_ZFD19tDXTCG6upJEMjdHl268";
-  const RANGE = "Participants!A1:U100";
-
-  readGoogleSheet(SPREADSHEET_ID, RANGE)
-    .then((data) => {
-      console.log("\n✅ Sheet data fetched:\n");
-      console.log(JSON.stringify(data, null, 2));
-    })
-    .catch(console.error);
-}
-
-module.exports = { readGoogleSheet };

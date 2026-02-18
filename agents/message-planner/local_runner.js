@@ -1,53 +1,172 @@
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+export function runMessagePlanner(input) {
+  const { participant, lifecycle_state, days_to_event = null } = input;
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-function planMessage(input) {
-  const { lifecycle_state, event } = input;
-
-  let message_type = "confirmation";
-  let channel = "email";
-  let tone = "friendly";
-  let send_timing = "immediate";
-
-  if (lifecycle_state === "Registered") {
-    if (event.days_to_event <= 2) {
-      message_type = "reminder";
-      tone = "urgent";
-    } else {
-      message_type = "confirmation";
-    }
+  if (!participant) {
+    throw new Error("Participant data is required");
   }
 
-  if (lifecycle_state === "Attended") {
-    message_type = "follow_up";
-    tone = "friendly";
+  const decision = {
+    should_send: false,
+    stage: lifecycle_state,
+    message_type: null,
+    channel: "Email",
+    tone: "Professional",
+    priority: "Normal",
+    actions: []
+  };
+
+  let subject = "";
+  let body = "";
+
+  const name = participant.name || "Participant";
+  const sessionDate = participant.session_date || "your session";
+  const sessionLink = participant.session_link || "";
+
+  // -----------------------------------
+  // SAFETY: Prevent outdated sends
+  // -----------------------------------
+  if (days_to_event !== null && days_to_event < -3) {
+    return {
+      participant_id: participant.email,
+      participant_name: name,
+      decision: {
+        should_send: false,
+        stage: "Expired",
+        message_type: "None",
+        channel: "Email",
+        tone: "N/A",
+        priority: "Low",
+        actions: []
+      },
+      subject: "",
+      body: ""
+    };
   }
 
-  if (lifecycle_state === "No-show") {
-    message_type = "follow_up";
-    tone = "neutral";
+  // -----------------------------------
+  // PRE-EVENT REMINDER
+  // -----------------------------------
+  if (lifecycle_state === "Registered" && days_to_event > 0) {
+    decision.should_send = true;
+    decision.message_type = "Reminder";
+
+    decision.tone = days_to_event <= 1 ? "Urgent" : "Friendly";
+    decision.priority = days_to_event <= 1 ? "High" : "Normal";
+
+    subject =
+      days_to_event <= 1
+        ? `Reminder: Your session is tomorrow`
+        : `Reminder: Upcoming session on ${sessionDate}`;
+
+    body = `
+Hi ${name},
+
+Just a quick reminder about your upcoming session scheduled on ${sessionDate}.
+
+Session Link:
+${sessionLink}
+
+We’re excited to see you there!
+
+Best regards,
+Team
+`;
+
+    decision.actions.push("Send reminder email");
+  }
+
+  // -----------------------------------
+  // ATTENDED
+  // -----------------------------------
+  else if (lifecycle_state === "Attended") {
+    decision.should_send = true;
+    decision.message_type = "Thank You";
+    decision.tone = "Appreciative";
+    decision.priority = "High";
+
+    subject = `Thank you for attending 🎉`;
+
+    body = `
+Hi ${name},
+
+Thank you for attending the session on ${sessionDate}.
+
+We hope you found it valuable and actionable.
+
+If you’d like to continue learning with us, stay tuned for upcoming advanced workshops.
+
+Best regards,
+Team
+`;
+
+    decision.actions.push("Send thank you email");
+    decision.actions.push("Request feedback");
+  }
+
+  // -----------------------------------
+  // NO SHOW
+  // -----------------------------------
+  else if (lifecycle_state === "No Show") {
+    decision.should_send = true;
+    decision.message_type = "Missed You";
+    decision.tone = "Encouraging";
+
+    subject = `We missed you at the session`;
+
+    body = `
+Hi ${name},
+
+We noticed you couldn’t attend the session on ${sessionDate}.
+
+No worries — we’d love to see you in an upcoming session.
+
+Let us know if you'd like the next schedule.
+
+Best regards,
+Team
+`;
+
+    decision.actions.push("Send missed-you email");
+  }
+
+  // -----------------------------------
+  // WAITLISTED
+  // -----------------------------------
+  else if (lifecycle_state === "Waitlisted") {
+    decision.should_send = true;
+    decision.message_type = "Waitlist Update";
+    decision.tone = "Informative";
+
+    subject = `Update regarding your registration`;
+
+    body = `
+Hi ${name},
+
+You are currently on the waitlist for the session on ${sessionDate}.
+
+We will notify you if a seat becomes available.
+
+Thank you for your patience.
+
+Best regards,
+Team
+`;
+
+    decision.actions.push("Send waitlist update");
+  }
+
+  // -----------------------------------
+  // DEFAULT
+  // -----------------------------------
+  else {
+    decision.stage = "No Action";
   }
 
   return {
-    message_type,
-    channel,
-    tone,
-    send_timing
+    participant_id: participant.email,
+    participant_name: name,
+    decision,
+    subject,
+    body
   };
-}
-
-//This function is used to run the message planner agent.Export for orchestrator.
-export function runMessagePlanner(input) {
-  return planMessage(input);
-}
-// ---- Run locally (only when this file is executed directly) ----
-const isRunDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isRunDirectly) {
-  const inputPath = path.join(__dirname, "sample_input.json");
-  const input = JSON.parse(fs.readFileSync(inputPath, "utf-8"));
-  const output = planMessage(input);
-  console.log(JSON.stringify(output, null, 2));
 }

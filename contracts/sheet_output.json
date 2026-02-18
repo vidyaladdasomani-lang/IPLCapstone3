@@ -1,54 +1,69 @@
 {
-  "participants": {
-    "name": "Name",
-    "email": "Email",
-    "phone": "Phone"
-  },
-  "event": {
-    "date": "Session Date",
-    "link": "Session Link"
-  },
-  "lifecycle_signals": {
-    "registration_status": "Registration Status",
-    "attendance_flag": "Attended"
-  },
-  "communication_ready_fields": [
-    "Name",
-    "Email",
-    "Phone",
-    "Session Date",
-    "Session Link"
+  "participants": [
+    {
+      "name": "Ananya Sharma",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876543210",
+      "session_date": "2026-02-23",
+      "session_link": "https://meet.example.com/session101",
+      "registration_status": "Confirmed",
+      "attendance": "",
+      "feedback": ""
+    },
+    {
+      "name": "Rahul Mehta",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9123456789",
+      "session_date": "2026-02-25",
+      "session_link": "https://meet.example.com/session102",
+      "registration_status": "Confirmed",
+      "attendance": "Yes",
+      "feedback": ""
+    },
+    {
+      "name": "Sneha Kulkarni",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9988776655",
+      "session_date": "2026-02-28",
+      "session_link": "https://meet.example.com/session103",
+      "registration_status": "Waitlisted",
+      "attendance": "",
+      "feedback": ""
+    },
+    {
+      "name": "Pooja Verma",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876500000",
+      "session_date": "2026-02-20",
+      "session_link": "https://meet.example.com/session104",
+      "registration_status": "Confirmed",
+      "attendance": "No",
+      "feedback": ""
+    },
+    {
+      "name": "Arjun Rao",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876511111",
+      "session_date": "2026-02-18",
+      "session_link": "https://meet.example.com/session105",
+      "registration_status": "Confirmed",
+      "attendance": "Yes",
+      "feedback": "Very insightful session"
+    },
+    {
+      "name": "Karan Singh",
+      "email": "vidyaladdasomani@gmail.com",
+      "phone": "9876522222",
+      "session_date": "",
+      "session_link": "https://meet.example.com/session106",
+      "registration_status": "Confirmed",
+      "attendance": "",
+      "feedback": ""
+    }
   ],
-  "ignored_fields": [
-    "Feedback",
-    "Lifecycle State",
-    "Send Feedback?",
-    "Eligible For Paid Event?",
-    "Message Type",
-    "Channel",
-    "Message Tone (Plan)",
-    "Send Timing",
-    "Send Thank You?",
-    "Request Feedback?",
-    "Promote Paid Event?",
-    "Message Tone (Follow-up)",
-    "Warnings",
-    "Ignored Fields"
-  ],
-  "warnings": [
-    "Feedback could not be confidently interpreted",
-    "Lifecycle State could not be confidently interpreted",
-    "Send Feedback? could not be confidently interpreted",
-    "Eligible For Paid Event? could not be confidently interpreted",
-    "Message Type could not be confidently interpreted",
-    "Channel could not be confidently interpreted",
-    "Message Tone (Plan) could not be confidently interpreted",
-    "Send Timing could not be confidently interpreted",
-    "Send Thank You? could not be confidently interpreted",
-    "Request Feedback? could not be confidently interpreted",
-    "Promote Paid Event? could not be confidently interpreted",
-    "Message Tone (Follow-up) could not be confidently interpreted",
-    "Warnings could not be confidently interpreted",
-    "Ignored Fields could not be confidently interpreted"
-  ]
+  "meta": {
+    "total_rows": 6,
+    "valid_participants": 6,
+    "skipped_rows": 0
+  }
 }
