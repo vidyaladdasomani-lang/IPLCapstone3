@@ -3,65 +3,85 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
+console.log("Sheet Interpreter Executed");
 function interpretSheet(input) {
-  const headers = input.headers || [];
+  if (!input.values || input.values.length === 0) {
+    return {
+      participants: [],
+      meta: {
+        total_rows: 0,
+        valid_participants: 0,
+        skipped_rows: 0
+      },
+      warnings: ["No data found in sheet"]
+    };
+  }
 
-  const participants = {};
-  const event = {};
-  const lifecycle = {};
-  const ignored = [];
-  const warnings = [];
+  const headers = input.values[0];
+  const rows = input.values.slice(1);
 
-  headers.forEach((h) => {
+  const headerMap = {};
+
+  headers.forEach((h, index) => {
     const hl = h.toLowerCase();
 
-    if (hl.includes("name")) {
-      participants.name = h;
-    } else if (hl.includes("email")) {
-      participants.email = h;
-    } else if (hl.includes("phone") || hl.includes("mobile")) {
-      participants.phone = h;
-    } else if (hl.includes("date")) {
-      event.date = h;
-    } else if (hl.includes("link") || hl.includes("url")) {
-      event.link = h;
-    } else if (hl.includes("status")) {
-      lifecycle.registration_status = h;
-    } else if (hl.includes("attended") || hl.includes("join")) {
-      lifecycle.attendance_flag = h;
-    } else {
-      ignored.push(h);
-      warnings.push(`${h} could not be confidently interpreted`);
+    if (hl.includes("name")) headerMap.name = index;
+    if (hl.includes("email")) headerMap.email = index;
+    if (hl.includes("phone")) headerMap.phone = index;
+    if (hl.includes("date")) headerMap.date = index;
+    if (hl.includes("link")) headerMap.link = index;
+    if (hl.includes("status")) headerMap.status = index;
+    if (hl.includes("attend")) headerMap.attendance = index;
+    if (hl.includes("feedback")) headerMap.feedback = index;
+  });
+
+  const participants = [];
+  let skipped = 0;
+
+  rows.forEach((row) => {
+    const participant = {
+      name: row[headerMap.name] || "",
+      email: row[headerMap.email] || "",
+      phone: row[headerMap.phone] || "",
+      session_date: row[headerMap.date] || "",
+      session_link: row[headerMap.link] || "",
+      registration_status: row[headerMap.status] || "",
+      attendance: row[headerMap.attendance] || "",
+      feedback: row[headerMap.feedback] || ""
+    };
+
+    if (!participant.name || !participant.email) {
+      skipped++;
+      return;
     }
+
+    participants.push(participant);
   });
 
   return {
     participants,
-    event,
-    lifecycle_signals: lifecycle,
-    communication_ready_fields: [
-      ...Object.values(participants),
-      ...Object.values(event)
-    ],
-    ignored_fields: ignored,
-    warnings
+    meta: {
+      total_rows: rows.length,
+      valid_participants: participants.length,
+      skipped_rows: skipped
+    }
   };
 }
-//This function is used to run the sheet interpreter agent.Export for orchestrator.
+
+
+// Export for orchestrator
 export function runSheetInterpreter(input) {
   return interpretSheet(input);
 }
-// ---- Run locally (only when this file is executed directly) ----
-const isRunDirectly = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+// ---- Run locally (only when executed directly) ----
+const isRunDirectly =
+  process.argv[1] &&
+  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
 if (isRunDirectly) {
   const inputPath = path.join(__dirname, "sample_input.json");
   const input = JSON.parse(fs.readFileSync(inputPath, "utf-8"));
   const output = interpretSheet(input);
-  fs.writeFileSync(
-    path.join(__dirname, "contract_output.json"),
-    JSON.stringify(output, null, 2)
-  );
-  
-  console.log("Output written to contract_output.json");
+  console.log(JSON.stringify(output, null, 2));
 }

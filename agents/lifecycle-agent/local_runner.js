@@ -1,41 +1,87 @@
-import fs from "fs";
+export function runLifecycleAgent({ participant }) {
+  console.log("Lifecycle Agent Executed");
 
-// ---- Core logic ----
-function determineLifecycle(input) {
-  const { attendance } = input;
-
-  let lifecycle_state = "Registered";
-  let eligibility_flags = {
-    send_feedback: false,
-    eligible_for_paid_event: false
-  };
-
-  if (attendance === "Yes") {
-    lifecycle_state = "Attended";
-    eligibility_flags.send_feedback = true;
-    eligibility_flags.eligible_for_paid_event = true;
+  if (!participant) {
+    throw new Error("Participant data is required");
   }
 
-  if (attendance === "No") {
-    lifecycle_state = "No-show";
-    eligibility_flags.send_feedback = true;
-    eligibility_flags.eligible_for_paid_event = false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  let sessionDate = null;
+
+  if (participant.session_date) {
+    sessionDate = new Date(participant.session_date);
+    sessionDate.setHours(0, 0, 0, 0);
+  }
+
+  const registration = participant.registration_status?.toLowerCase() || "";
+  const attendance = participant.attendance?.toLowerCase() || "";
+
+  let lifecycle_state = "Unknown";
+  let reasoning = "";
+
+  // -----------------------------
+  // WAITLIST
+  // -----------------------------
+  if (registration === "waitlisted") {
+    lifecycle_state = "Waitlisted";
+    reasoning = "Participant is on waitlist.";
+  }
+
+  // -----------------------------
+  // REGISTERED - FUTURE
+  // -----------------------------
+  else if (
+    registration === "confirmed" &&
+    sessionDate &&
+    sessionDate > today
+  ) {
+    lifecycle_state = "Registered";
+    reasoning = "Confirmed and event is upcoming.";
+  }
+
+  // -----------------------------
+  // EVENT DAY
+  // -----------------------------
+  else if (
+    registration === "confirmed" &&
+    sessionDate &&
+    sessionDate.getTime() === today.getTime()
+  ) {
+    lifecycle_state = "Event Day";
+    reasoning = "Event is happening today.";
+  }
+
+  // -----------------------------
+  // ATTENDED
+  // -----------------------------
+  else if (
+    registration === "confirmed" &&
+    sessionDate &&
+    sessionDate < today &&
+    attendance === "yes"
+  ) {
+    lifecycle_state = "Attended";
+    reasoning = "Event completed and participant attended.";
+  }
+
+  // -----------------------------
+  // NO SHOW
+  // -----------------------------
+  else if (
+    registration === "confirmed" &&
+    sessionDate &&
+    sessionDate < today &&
+    attendance === "no"
+  ) {
+    lifecycle_state = "No-Show";
+    reasoning = "Event completed but participant did not attend.";
   }
 
   return {
+    participant_id: participant.email || participant.name,
     lifecycle_state,
-    eligibility_flags
+    reasoning
   };
-}
-
-// ✅ EXPORT for orchestrator
-export function runLifecycleAgent(input) {
-  return determineLifecycle(input);
-}
-
-// ---- Local runner ----
-if (process.argv[1].includes("local_runner.js")) {
-  const input = JSON.parse(fs.readFileSync("sample_input.json", "utf-8"));
-  const output = determineLifecycle(input);
-  console.log(JSON.stringify(output, null, 2));
 }

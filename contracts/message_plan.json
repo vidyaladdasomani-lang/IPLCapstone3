@@ -1,6 +1,47 @@
-{
-  "message_type": "confirmation",
-  "channel": "email",
-  "tone": "friendly",
-  "send_timing": "immediate"
-}
+[
+  {
+    "participant_id": "ananya.sharma@test.com",
+    "participant_name": "Ananya Sharma",
+    "decision": {
+      "should_send": true,
+      "stage": "Pre-Event",
+      "message_type": "Reminder",
+      "channel": "Email",
+      "tone": "Friendly",
+      "priority": "Normal",
+      "actions": [
+        "Send event reminder"
+      ]
+    }
+  },
+  {
+    "participant_id": "rahul.mehta@test.com",
+    "participant_name": "Rahul Mehta",
+    "decision": {
+      "should_send": true,
+      "stage": "Pre-Event",
+      "message_type": "Reminder",
+      "channel": "Email",
+      "tone": "Friendly",
+      "priority": "Normal",
+      "actions": [
+        "Send event reminder"
+      ]
+    }
+  },
+  {
+    "participant_id": "sneha.kulkarni@test.com",
+    "participant_name": "Sneha Kulkarni",
+    "decision": {
+      "should_send": true,
+      "stage": "Pre-Event",
+      "message_type": "Waitlist Update",
+      "channel": "Email",
+      "tone": "Informative",
+      "priority": "Normal",
+      "actions": [
+        "Send waitlist status update"
+      ]
+    }
+  }
+]
